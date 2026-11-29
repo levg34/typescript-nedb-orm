@@ -1,4 +1,4 @@
-import { ORM, IID } from 'typescript-nedb-orm'
+import { type IID, ORM } from 'typescript-nedb-orm'
 
 interface IPerson extends IID {
     name: string

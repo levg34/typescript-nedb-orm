@@ -1,6 +1,7 @@
-import Datastore from '@seald-io/nedb'
+import type Datastore from '@seald-io/nedb'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { ORM } from '../src'
-import { IPerson, Person } from './person'
+import { type IPerson, Person } from './person'
 
 describe('instantiate, save, read, edit and delete', () => {
     let person: Person
@@ -16,6 +17,7 @@ describe('instantiate, save, read, edit and delete', () => {
     beforeAll(async () => {
         db = await ORM.getDatabase()
         await db.dropDatabaseAsync()
+        await db.loadDatabaseAsync()
     })
 
     it('can instantiate an ORM', () => {
@@ -65,7 +67,7 @@ describe('instantiate, save, read, edit and delete', () => {
     it('can delete an object', async () => {
         const personToDelete = await Person.find<IPerson>({ email: newMail })
         const deletePerson = async () => await new Person(personToDelete[0]).delete()
-        expect(deletePerson).not.toThrow()
+        await expect(deletePerson()).resolves.toBeUndefined()
         const recordCount = await db.countAsync({ email: newMail })
         expect(recordCount).toBe(0)
     })
@@ -89,12 +91,12 @@ describe('instantiate, save, read, edit and delete', () => {
         const updated = await Person.update({ name: 'Luc' }, { name: 'Lucie' })
         expect(updated).toBe(2)
         const persons = await Person.find<IPerson>({ name: 'Lucie' })
-        expect(persons).toContainEqual<IPerson>({
+        expect(persons).toContainEqual({
             _id: expect.any(String),
             name: 'Lucie',
             email: 'luc@luc.fr'
         })
-        expect(persons).toContainEqual<IPerson>({
+        expect(persons).toContainEqual({
             _id: expect.any(String),
             name: 'Lucie',
             email: 'luc2@luc.fr'
@@ -113,12 +115,12 @@ describe('instantiate, save, read, edit and delete', () => {
 
     it('can find all objects', async () => {
         const persons = await Person.find()
-        expect(persons).toContainEqual<IPerson>({
+        expect(persons).toContainEqual({
             _id: expect.any(String),
             name: 'Lucie',
             email: 'luc@luc.fr'
         })
-        expect(persons).toContainEqual<IPerson>({
+        expect(persons).toContainEqual({
             _id: expect.any(String),
             name: 'Lucie',
             email: 'luc2@luc.fr'

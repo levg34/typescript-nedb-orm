@@ -1,15 +1,14 @@
 {
   "name": "commonjs",
   "version": "1.0.0",
-  "description": "",
+  "description": "E2E check for CommonJS consumers",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
+  "private": true,
   "dependencies": {
-    "typescript-nedb-orm": "*"
+    "typescript-nedb-orm": "file:../../typescript-nedb-orm-1.7.0.tgz"
   }
 }

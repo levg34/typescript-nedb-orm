@@ -1,16 +1,15 @@
 {
   "name": "ecmascript",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "E2E check for ESM consumers",
   "type": "module",
+  "main": "index.js",
   "scripts": {
     "start": "node index.js"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
+  "private": true,
   "dependencies": {
-    "typescript-nedb-orm": "*"
+    "typescript-nedb-orm": "file:../../typescript-nedb-orm-1.7.0.tgz"
   }
 }
